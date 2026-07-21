@@ -65,6 +65,8 @@ def launch(
     human_preset: HumanPreset = "default",
     human_config: HumanConfigOverrides | None = None,
     extension_paths: list[str] | None = None,
+    is_mobile: bool = False,
+    has_touch: bool = False,
     **kwargs: Any,
 ) -> Any:
     """Launch stealth Chromium browser. Returns a Playwright Browser object.
@@ -163,6 +165,8 @@ async def launch_async(  # noqa: C901
     human_preset: HumanPreset = "default",
     human_config: HumanConfigOverrides | None = None,
     extension_paths: list[str] | None = None,
+    is_mobile: bool = False,
+    has_touch: bool = False,
     **kwargs: Any,
 ) -> Any:
     """Async version of launch(). Returns a Playwright Browser object.
@@ -259,6 +263,8 @@ def launch_persistent_context(
     human_preset: HumanPreset = "default",
     human_config: HumanConfigOverrides | None = None,
     extension_paths: list[str] | None = None,
+    is_mobile: bool = False,
+    has_touch: bool = False,
     **kwargs: Any,
 ) -> Any:
     """Launch stealth browser with a persistent profile and return a BrowserContext.
@@ -334,6 +340,10 @@ def launch_persistent_context(
         context_kwargs["viewport"] = viewport
     if color_scheme:
         context_kwargs["color_scheme"] = color_scheme
+    if is_mobile:
+        context_kwargs["is_mobile"] = is_mobile
+    if has_touch:
+        context_kwargs["has_touch"] = has_touch
     context_kwargs.update(kwargs)
 
     pw = sync_playwright().start()
@@ -385,6 +395,8 @@ async def launch_persistent_context_async(
     human_preset: HumanPreset = "default",
     human_config: HumanConfigOverrides | None = None,
     extension_paths: list[str] | None = None,
+    is_mobile: bool = False,
+    has_touch: bool = False,
     **kwargs: Any,
 ) -> Any:
     """Async version of launch_persistent_context().
@@ -462,6 +474,10 @@ async def launch_persistent_context_async(
         context_kwargs["viewport"] = viewport
     if color_scheme:
         context_kwargs["color_scheme"] = color_scheme
+    if is_mobile:
+        context_kwargs["is_mobile"] = is_mobile
+    if has_touch:
+        context_kwargs["has_touch"] = has_touch
     context_kwargs.update(kwargs)
 
     pw = await async_playwright().start()
@@ -512,6 +528,8 @@ def launch_context(
     human_preset: HumanPreset = "default",
     human_config: HumanConfigOverrides | None = None,
     extension_paths: list[str] | None = None,
+    is_mobile: bool = False,
+    has_touch: bool = False,
     **kwargs: Any,
 ) -> Any:
     """Launch stealth browser and return a BrowserContext with common options pre-set.
@@ -568,6 +586,10 @@ def launch_context(
         context_kwargs["viewport"] = viewport
     if color_scheme:
         context_kwargs["color_scheme"] = color_scheme
+    if is_mobile:
+        context_kwargs["is_mobile"] = is_mobile
+    if has_touch:
+        context_kwargs["has_touch"] = has_touch
     context_kwargs.update(kwargs)
 
     try:
@@ -613,6 +635,8 @@ async def launch_context_async(
     human_preset: HumanPreset = "default",
     human_config: HumanConfigOverrides | None = None,
     extension_paths: list[str] | None = None,
+    is_mobile: bool = False,
+    has_touch: bool = False,
     **kwargs: Any,
 ) -> Any:
     """Async version of launch_context().
@@ -688,6 +712,10 @@ async def launch_context_async(
         context_kwargs["viewport"] = viewport
     if color_scheme:
         context_kwargs["color_scheme"] = color_scheme
+    if is_mobile:
+        context_kwargs["is_mobile"] = is_mobile
+    if has_touch:
+        context_kwargs["has_touch"] = has_touch
     context_kwargs.update(kwargs)
 
     # Catch BaseException (not just Exception) so that asyncio.CancelledError

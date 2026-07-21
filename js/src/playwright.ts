@@ -61,6 +61,8 @@ export function buildContextOptions(
     ...(options.userAgent ? { userAgent: options.userAgent } : {}),
     viewport: options.viewport === undefined ? DEFAULT_VIEWPORT : options.viewport,
     ...(options.colorScheme ? { colorScheme: options.colorScheme } : {}),
+    ...(options.isMobile !== undefined ? { isMobile: options.isMobile } : {}),
+    ...(options.hasTouch !== undefined ? { hasTouch: options.hasTouch } : {}),
   } as BrowserContextOptions;
 }
 
