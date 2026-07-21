@@ -35,6 +35,10 @@ export interface LaunchOptions {
   humanPreset?: HumanPreset;
   /** Override individual human behavior parameters. */
   humanConfig?: Partial<HumanConfig>;
+  /** Emulate mobile device (Playwright only at Context level, Puppeteer at page/launch level). */
+  isMobile?: boolean;
+  /** Enable touch events. */
+  hasTouch?: boolean;
 }
 
 export interface LaunchContextOptions extends LaunchOptions {

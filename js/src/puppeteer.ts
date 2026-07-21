@@ -120,6 +120,13 @@ export async function launch(options: LaunchOptions = {}): Promise<Browser> {
 
   const browser = await puppeteer.default.launch({
     ...options.launchOptions,
+
+    defaultViewport: {
+      width: 1920,
+      height: 1080,
+      ...(options.isMobile !== undefined ? { isMobile: options.isMobile } : {}),
+      ...(options.hasTouch !== undefined ? { hasTouch: options.hasTouch } : {})
+    },
     executablePath: binaryPath,
     headless: options.headless ?? true,
     args,
@@ -157,6 +164,13 @@ export async function launchPersistentContext(
 
   const browser = await puppeteer.default.launch({
     ...options.launchOptions,
+
+    defaultViewport: {
+      width: 1920,
+      height: 1080,
+      ...(options.isMobile !== undefined ? { isMobile: options.isMobile } : {}),
+      ...(options.hasTouch !== undefined ? { hasTouch: options.hasTouch } : {})
+    },
     executablePath: binaryPath,
     headless: options.headless ?? true,
     args,
